@@ -197,3 +197,26 @@ if(mobile)tl.timeScale(1.35);
 el.querySelector(".i2__skip").addEventListener("click",function(){tl.timeScale(6);});
 setTimeout(finish,9000);
 })();
+
+/* v5.14 Toilet Rush case */
+(function(){var wall=document.getElementById("wall"),host=document.getElementById("caseDetail");if(!wall||!host)return;
+var C={id:"toilet",name:"Toilet Rush Race - Pee Time",icon:"https://play-lh.googleusercontent.com/ZiQEntc-KFPh_4pH6rUwb68xHyuuErGh7Eg_zHoq2rZ1LCaDp0wWPzlGpyVbZxJZBEscqOomyiF_JwJEhRx6ag=w128-h128-rw",ac:"#3ddcff",rowSub:"Games \u00b7 Puzzle",
+m:[["Daily visitors \u00b7 before to after","80","250+","32"],["Daily installs \u00b7 before to after","4\u20135","30+","15"]],big:["6\u00d7","Daily installs"],
+head:"Live on Google Play \u00b7 Puzzle game \u00b7 100% organic ASO",chips:["Google Play","Game","100% organic","ASO only"],
+sum:"A recent full ASO pass on this draw-puzzle game. In the Play Console, daily store listing visitors rose from about 80 to 250+, and daily installs from 4\u20135 to 30+, all from organic Google Play explore traffic with no paid campaigns.",
+bigs:[["6\u00d7","Daily installs"],["3\u00d7","Daily store visitors"]],
+cards:[["Daily visitors \u00b7 before to after","<s>80</s><i>\u2192</i><b>250+</b>"],["Daily installs \u00b7 before to after","<s>4\u20135</s><i>\u2192</i><b>30+</b>"]],
+figs:[["toilet-visitors.png","Store listing visitors \u00b7 daily","Daily visitors sit between 50 and 115 for most of the month, then climb to about 275 on the last day, almost all from Google Play explore."],["toilet-acquisitions.png","Store listing acquisitions \u00b7 daily","Daily acquisitions stay between 2 and 10 for most of the month, then jump to 32 on the last day."]]};
+function wm(l,a,b,w){return '<div class="wm"><p class="wm__l">'+l+'</p><div class="wm__v"><s>'+a+'</s><i>\u2192</i><b>'+b+'</b></div><div class="wm__track"><i class="b1" data-w="100" style="width:100%"></i><i class="b0" data-w="'+w+'" style="width:'+w+'%"></i></div></div>';}
+function render(c){var h='<div class="cd__bar"><span class="mono dim">Case study</span><button class="cd__x" type="button">Close \u2715</button></div>';
+h+='<h3 class="display cd__t">'+c.name+'</h3><div class="c5__head"><img class="appicon" src="'+c.icon+'" alt=""><div><span class="mono dim">'+c.head+'</span></div></div>';
+h+='<div class="c5__chips">'+c.chips.map(function(x){return "<span>"+x+"</span>";}).join("")+'</div><p class="c5__d">'+c.sum+'</p>';
+h+='<div class="cd__big">'+c.bigs.map(function(b){return "<div><b>"+b[0]+"</b><span>"+b[1]+"</span></div>";}).join("")+'</div>';
+h+='<div class="c5__stats cd__stats">'+c.cards.map(function(x){return '<div class="c5__card"><h4>'+x[0]+'</h4><div class="c5__v">'+x[1]+'</div></div>';}).join("")+'</div>';
+h+='<div class="c5__grid">'+c.figs.map(function(f){return '<figure class="c5__fig"><img src="'+f[0]+'" alt="'+f[1]+'" loading="lazy" onerror="this.closest(\'figure\').style.display=\'none\'"><figcaption><b>'+f[1]+'</b>'+f[2]+'</figcaption></figure>';}).join("")+'</div>';return h;}
+function open(){host.innerHTML=render(C);host.classList.add("on");var y=host.getBoundingClientRect().top+window.scrollY-90;if(window.__lenis)window.__lenis.scrollTo(y);else window.scrollTo({top:y,behavior:"smooth"});}
+var n=wall.querySelectorAll(".wr").length,r=document.createElement("div");r.className="wr";r.setAttribute("role","button");r.tabIndex=0;r.setAttribute("data-t",C.id);r.setAttribute("data-i",String(n));r.setAttribute("aria-label","Open the "+C.name+" case study");r.style.setProperty("--ac",C.ac);
+r.innerHTML='<div class="wr__app"><img class="appicon" src="'+C.icon+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><b>'+C.name+'</b><span>'+C.rowSub+'</span></div></div>'+wm(C.m[0][0],C.m[0][1],C.m[0][2],C.m[0][3])+wm(C.m[1][0],C.m[1][1],C.m[1][2],C.m[1][3])+'<div class="wr__x">'+C.big[0]+'<small>'+C.big[1]+'</small><em>Open case study \u2192</em></div>';wall.appendChild(r);
+window.addEventListener("click",function(e){var w=e.target.closest&&e.target.closest(".wr[data-t]");if(w){e.preventDefault();e.stopImmediatePropagation();open();}},true);
+window.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var w=e.target.closest&&e.target.closest(".wr[data-t]");if(w){e.preventDefault();e.stopImmediatePropagation();open();}},true);
+})();
